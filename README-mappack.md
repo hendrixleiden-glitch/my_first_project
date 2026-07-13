@@ -3,7 +3,8 @@
 Een lokale-SEO-tool die op een geo-grid rond jouw locatie meet op welke positie
 een bedrijf staat in de lokale Google-resultaten. Positie 1–3 is de **map pack**
 (het kaartblok met drie bedrijven bovenaan Google). Het resultaat is een
-HTML-rapport met een heatmap per zoekwoord, plus een CSV met de ruwe data.
+HTML-rapport met de meetpunten op een **interactieve kaart** (OpenStreetMap),
+een **concurrentie-analyse per zoekwoord** en CSV's met de ruwe data.
 
 ## Hoe het werkt
 
@@ -72,11 +73,23 @@ voldoende voor incidentele scans. Begin klein (`--grid 3`, één zoekwoord).
 
 ## Output
 
-- **`rapport.html`** — heatmap per zoekwoord (donkerder blauw = betere positie,
-  cijfer in elke cel, `–` = niet gevonden in top 20), samenvattende statistieken
-  en een volledige tabel. Werkt in licht en donker thema.
+- **`rapport.html`** — per zoekwoord:
+  - de meetpunten als gekleurde markers **op een interactieve kaart**
+    (donkerder blauw = betere positie, `–` = niet gevonden in top 20; klik op
+    een punt voor de map pack op die plek);
+  - samenvattende statistieken (gemiddelde positie, % in de map pack);
+  - een **concurrentietabel**: elk bedrijf dat in de top 20 voorkomt, gerangschikt
+    op map-pack-aanwezigheid, met gemiddelde/beste positie, dekking, Google-
+    beoordeling en aantal reviews — jouw bedrijf is gemarkeerd;
+  - een volledige tabel met alle metingen.
+
+  Werkt in licht en donker thema. Voor de kaarttegels is een internetverbinding
+  nodig; zonder verbinding valt het rapport terug op een schematisch raster.
 - **`rapport.csv`** — alle metingen: zoekwoord, cel, coördinaten, positie,
   wel/niet in de map pack en de top 3 per punt.
+- **`rapport_concurrenten.csv`** — de concurrentie-analyse per zoekwoord:
+  rang, bedrijf, % in de map pack, gemiddelde en beste positie, dekking,
+  beoordeling en reviews.
 
 ## Tips voor je place-id
 
